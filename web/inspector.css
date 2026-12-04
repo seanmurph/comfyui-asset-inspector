@@ -1,0 +1,174 @@
+/* ComfyUI Asset Inspector — Hover Popover Styles */
+
+.cai-popover {
+  position: fixed;
+  z-index: 99999;
+  pointer-events: none;
+  width: 310px;
+  max-width: min(340px, calc(100vw - 24px));
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--comfy-menu-bg, #1e1e22);
+  color: var(--input-text, #ececf1);
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.14));
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.25);
+  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  font-size: 12px;
+  line-height: 1.4;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity 110ms ease, transform 110ms ease;
+  backdrop-filter: blur(8px);
+}
+
+.cai-popover.cai-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cai-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+}
+
+.cai-filename {
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--input-text, #ffffff);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cai-dims {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: var(--descrip-text, #a0a0b0);
+}
+
+.cai-section {
+  margin-bottom: 7px;
+}
+
+.cai-section:last-child {
+  margin-bottom: 0;
+}
+
+.cai-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--descrip-text, #9a9aa8);
+  margin-bottom: 3px;
+}
+
+.cai-model-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.cai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 11px;
+  color: var(--input-text, #e8e8ee);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cai-badge-lora {
+  background: rgba(99, 102, 241, 0.14);
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+.cai-badge-strength {
+  opacity: 0.78;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+}
+
+.cai-pass {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 6px;
+}
+
+.cai-pass:last-child {
+  margin-bottom: 0;
+}
+
+.cai-pass-title {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--descrip-text, #9a9aa8);
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.cai-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 10px;
+}
+
+.cai-kv {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cai-k {
+  color: var(--descrip-text, #9a9aa8);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.cai-v {
+  color: var(--input-text, #f0f0f5);
+  font-size: 11px;
+  font-weight: 500;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.cai-prompt {
+  font-size: 11px;
+  color: var(--input-text, #d8d8e2);
+  background: rgba(0, 0, 0, 0.22);
+  border-radius: 5px;
+  padding: 5px 7px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.cai-status {
+  color: var(--descrip-text, #9a9aa8);
+  font-size: 11px;
+  font-style: italic;
+}
